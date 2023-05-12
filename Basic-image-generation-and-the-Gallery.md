@@ -31,8 +31,8 @@ c = sd.cond('bunny')
 uc = sd.negcond('banana')
 
 latent = sd.sample(p, c, uc)
-tmp = torch.clamp(torch.div(torch.add(tmp, 1.0), 2.0), 0.0, 1.0)
-img = sd.toimage(latent)
+tmp = torch.clamp(torch.div(torch.add(latent, 1.0), 2.0), 0.0, 1.0)
+img = sd.toimage(tmp)
 ui.gallery.add(img)
 
 vae = sd.vae(latent)
