@@ -23,7 +23,7 @@ ui.gallery.addc(img, 'Not an angry bear')
 ```
 # Do all the steps manually
 
-We start by getting a Processing object but we will no use it for the prompts this time. This is just used for image size and steps and things like that. We then get conditional and unconditional (negative) encodings. `sd.cond()`& `sd.negcond()` use functions from the webui, so things like weights and `AND` will work. `sd.sample()` will take these and generate a latent image. We then convert the latent into an image and add it to the Gallery. This image will probably just look like noise. We run the latent through the Variational Autoencoder, `sd.vae()`, to get an image for humans. (and we add that too to the Gallery) 
+We start by getting a Processing object but we will no use it for the prompts this time. This is just used for image size and steps and things like that. We then get conditional and unconditional (negative) encodings. `sd.cond()`& `sd.negcond()` use functions from the webui, so things like weights and `AND` will work. `sd.sample()` will take these and generate a latent image. We then convert the latent into an image and add it to the Gallery. (To get something that is closer to an image we will add 1.0 to it and then divide it by 2 and force the number to be between 0.0 and 1.0. Basically converting the numbers in the range -1.0 to 1.0 into 0.0 to 1.0.) This image will probably just look mostly like noise. We run the latent through the Variational Autoencoder, `sd.vae()`, to get an image for humans. (and we add that too to the Gallery) 
 
 ```
 p = sd.getp()
@@ -31,6 +31,7 @@ c = sd.cond('bunny')
 uc = sd.negcond('banana')
 
 latent = sd.sample(p, c, uc)
+tmp = torch.clamp(torch.mul(torch.add(latent, 1.0), 0.5), 0.0, 1.0)
 img = sd.toimage(latent)
 ui.gallery.add(img)
 
