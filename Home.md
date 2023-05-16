@@ -7,7 +7,7 @@ Here I will try to explain the commands and gives ideas on how to use them.
 
 The big text box in the upper left is where you write/paste your Lua code.
 
-To the right are the input-textbox, buttons and two output-boxes. The input-textbox is a simple way to get input into you script. Anything written here will be prepended as `input=[[<your text>]]' before your script is executed. It is optional to use it. The Gallery is where you can send images and the Output where you can write text from your script.
+To the right are the input-textbox, buttons and two output-boxes. The input-textbox is a simple way to get input into you script. Anything written here will be prepended as `input="[[<your text>]]"` before your script is executed. It is optional to use it. The Gallery is where you can send images and the Output where you can write text from your script.
 
 The three buttons above the Gallery-box are:
 * Run - Execute the Lua code.
