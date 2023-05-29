@@ -2,7 +2,7 @@ There are a couple of different ways to generate images. They are slightly diffe
 
 # Simplest
 
-This is the simplest way to generate an image. `sd.process()` takes a text prompt and sends it to the webui's function for processing. It will return an image than we then add to the Gallery with `ui.gallery.add()`. (It will also be able to use a "Processing object" instead of a prompt. (see below))
+This is the simplest way to generate an image. `sd.process()` takes a text prompt and sends it to the webui's function for processing. It will return an image that we then add to the Gallery with `ui.gallery.add()`. (It will also be able to use a "Processing object" instead of a prompt. (see below))
 ```
 img = sd.process('a cute cat')
 ui.gallery.add(img)
@@ -23,7 +23,7 @@ ui.gallery.addc(img, 'Not an angry bear')
 ```
 # Do all the steps manually
 
-We start by getting a Processing object but we will no use it for the prompts this time. This is just used for image size and steps and things like that. We then get conditional and unconditional (negative) encodings. `sd.cond()`& `sd.negcond()` use functions from the webui, so things like weights and `AND` will work. `sd.sample()` will take these and generate a latent image. We then convert the latent into an image and add it to the Gallery. (To get something that is closer to an image we will add 1.0 to it and then divide it by 2 and force the number to be between 0.0 and 1.0. Basically converting the numbers in the range -1.0 to 1.0 into 0.0 to 1.0.) This image will probably just look mostly like noise. We run the latent through the Variational Autoencoder, `sd.vae()`, to get an image for humans. (and we add that too to the Gallery) 
+It is also possible to do most of the steps manually. We start by getting a Processing object but we will not use it for the prompts this time. This is just used for image size, steps, select sampler and things like that. We then get conditional and unconditional (negative) encodings. The functions `sd.cond()`& `sd.negcond()` use functions from the webui, so things like weights and `AND` will work. `sd.sample()` will take these and generate a latent image. We then convert the latent into a proper image and add it to the Gallery. (To get something that is closer to an image we will add 1.0 to it and then divide it by 2 and force the number to be between 0.0 and 1.0. Basically converting the numbers in the range -1.0 to 1.0 into 0.0 to 1.0.) This image will probably just look mostly like noise. We run the latent through the Variational Autoencoder, `sd.vae()`, to get an image for humans. The last step is to convert the array we get into an image format with `sd.toimage()`, and we add that too to the Gallery.
 
 ```
 p = sd.getp()
