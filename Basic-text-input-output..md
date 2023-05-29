@@ -1,3 +1,5 @@
+## Output
+
 There are four different way to output text.
 ```
 -- Text examples
@@ -14,4 +16,17 @@ return("Return")
 
 `ui.console()` & `print()` will print text directly to the shell/cmd window where you started the webui. Useful for debugging and live updates.
 
+
 `return()`, if you have this at the end of the Lua script, the argument will be written to the Output box at exit. (It is optional to have a return().)
+
+## Input
+
+In the top left, above the buttons there is a small `Input` textbox.
+
+Anything written in here will be assigned to the variable `input` before the Lua script is started. To test this you can use this simple example:
+
+```
+-- Input test. Type something in the input box and press Run.
+-- What you entered should show up in the Output textbox.
+return(input)
+```
